@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quán Nước</title>
+  <meta name="description" content="Menu quán nước giải khát - cà phê, trà, nước ép. Gọi hoặc nhắn Zalo để đặt." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header cố định trên cùng -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-ten" id="brand-ten"></span>
+        <span class="brand-slogan" id="brand-slogan"></span>
+      </div>
+      <div class="header-actions">
+        <a id="btn-goi-header" class="header-btn header-btn-goi" href="#">📞 Gọi</a>
+        <a id="btn-zalo-header" class="header-btn header-btn-zalo" href="#" target="_blank" rel="noopener">💬 Zalo</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner đầu trang -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <h1 id="hero-ten"></h1>
+      <p id="hero-slogan"></p>
+    </div>
+  </section>
+
+  <!-- Thanh lọc danh mục -->
+  <nav class="filter-bar" id="filter-bar"></nav>
+
+  <!-- Menu: các nhóm + lưới sản phẩm -->
+  <main>
+    <div id="menu"></div>
+
+    <!-- Thông tin liên hệ -->
+    <section class="thong-tin" id="thong-tin">
+      <h2>Thông tin quán</h2>
+      <ul class="info-list">
+        <li id="info-dia-chi"></li>
+        <li id="info-gio"></li>
+        <li id="info-sdt"></li>
+      </ul>
+      <a id="btn-ban-do" class="btn-outline" href="#" target="_blank" rel="noopener">🗺️ Xem bản đồ</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p id="footer-ten"></p>
+    <p class="footer-note">Đặt nước nhanh: gọi điện hoặc nhắn Zalo</p>
+  </footer>
+
+  <!-- Nút liên hệ nổi (góc phải dưới) -->
+  <div class="float-contact">
+    <a id="btn-goi-float" class="float-btn float-goi" href="#" title="Gọi ngay">📞</a>
+    <a id="btn-zalo-float" class="float-btn float-zalo" href="#" target="_blank" rel="noopener" title="Nhắn Zalo">💬</a>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

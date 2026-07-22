@@ -1,0 +1,343 @@
+/* ============================================================
+   GIAO DIỆN WEBSITE  —  bạn KHÔNG cần sửa file này
+   (Nếu muốn đổi màu chủ đạo, sửa các dòng --mau-* bên dưới)
+   ============================================================ */
+
+:root {
+  --mau-chinh: #6f4e37;       /* nâu cà phê chủ đạo */
+  --mau-chinh-dam: #4e3524;   /* nâu đậm */
+  --mau-nhan: #c8925e;        /* nâu vàng cho điểm nhấn / giá */
+  --mau-zalo: #0068ff;        /* màu nút Zalo */
+  --mau-nen: #f7f1e8;         /* kem nền */
+  --mau-the: #ffffff;         /* nền thẻ món */
+  --mau-chu: #2b2018;
+  --mau-chu-nhat: #7a6c5d;
+  --bo-goc: 16px;
+  --bong: 0 4px 16px rgba(78, 53, 36, 0.10);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--mau-nen);
+  color: var(--mau-chu);
+  line-height: 1.5;
+}
+
+/* ---------- HEADER CỐ ĐỊNH ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--mau-chinh);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-ten {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.brand-slogan {
+  font-size: 0.78rem;
+  opacity: 0.85;
+  font-style: italic;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.header-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+
+.header-btn:active {
+  transform: scale(0.96);
+}
+
+.header-btn-goi {
+  background: #fff;
+  color: var(--mau-chinh-dam);
+}
+
+.header-btn-zalo {
+  background: var(--mau-zalo);
+  color: #fff;
+}
+
+/* ---------- BANNER ĐẦU TRANG ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--mau-chinh), var(--mau-chinh-dam));
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  text-align: center;
+  padding: 56px 20px;
+}
+
+.hero-inner h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  margin-bottom: 8px;
+}
+
+.hero-inner p {
+  font-size: 1.1rem;
+  opacity: 0.95;
+  font-style: italic;
+}
+
+/* ---------- THANH LỌC DANH MỤC ---------- */
+.filter-bar {
+  position: sticky;
+  top: 58px;
+  z-index: 150;
+  background: var(--mau-nen);
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 14px 18px;
+  max-width: 1080px;
+  margin: 0 auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-btn {
+  flex: 0 0 auto;
+  padding: 8px 16px;
+  border: 1.5px solid var(--mau-chinh);
+  background: transparent;
+  color: var(--mau-chinh);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.filter-btn.active {
+  background: var(--mau-chinh);
+  color: #fff;
+}
+
+/* ---------- KHUNG NỘI DUNG ---------- */
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 8px 18px 40px;
+}
+
+/* ---------- NHÓM MÓN ---------- */
+.nhom {
+  margin-top: 28px;
+  scroll-margin-top: 120px;
+}
+
+.nhom-ten {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--mau-chinh-dam);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--mau-nhan);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- LƯỚI MÓN ---------- */
+.mon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.mon-card {
+  background: var(--mau-the);
+  border-radius: var(--bo-goc);
+  box-shadow: var(--bong);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.mon-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(78, 53, 36, 0.16);
+}
+
+.mon-anh {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: linear-gradient(135deg, #efe3d3, #e2cdb2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+
+.mon-info {
+  padding: 12px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.mon-ten {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--mau-chu);
+}
+
+.mon-gia {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--mau-nhan);
+  margin-top: auto;
+}
+
+/* ---------- THÔNG TIN QUÁN ---------- */
+.thong-tin {
+  background: var(--mau-the);
+  margin-top: 40px;
+  padding: 24px 20px;
+  border-radius: var(--bo-goc);
+  box-shadow: var(--bong);
+}
+
+.thong-tin h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--mau-chinh-dam);
+  margin-bottom: 14px;
+}
+
+.info-list {
+  list-style: none;
+}
+
+.info-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee5d8;
+  font-size: 0.98rem;
+}
+
+.info-list li:last-child {
+  border-bottom: none;
+}
+
+.btn-outline {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 20px;
+  border: 2px solid var(--mau-chinh);
+  border-radius: var(--bo-goc);
+  color: var(--mau-chinh);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  text-align: center;
+  padding: 28px 20px 90px;
+  color: var(--mau-chu-nhat);
+  font-size: 0.9rem;
+}
+
+.footer #footer-ten {
+  font-weight: 800;
+  color: var(--mau-chinh-dam);
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+/* ---------- NÚT LIÊN HỆ NỔI ---------- */
+.float-contact {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.float-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: transform 0.1s ease;
+}
+
+.float-btn:active {
+  transform: scale(0.92);
+}
+
+.float-goi {
+  background: var(--mau-chinh);
+}
+
+.float-zalo {
+  background: var(--mau-zalo);
+}
+
+/* ---------- MÀN HÌNH LỚN (máy tính bảng, PC) ---------- */
+@media (min-width: 640px) {
+  .mon-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .mon-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
