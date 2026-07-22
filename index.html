@@ -31,12 +31,26 @@
     </div>
   </section>
 
+  <!-- Ô tìm món -->
+  <div class="search-bar">
+    <div class="search-inner">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" class="search-input"
+             placeholder="Tìm món (VD: trà, cafe, dừa...)"
+             autocomplete="off" />
+      <button type="button" id="search-clear" class="search-clear" aria-label="Xóa">✕</button>
+    </div>
+  </div>
+
   <!-- Thanh lọc danh mục -->
   <nav class="filter-bar" id="filter-bar"></nav>
 
   <!-- Menu: các nhóm + lưới sản phẩm -->
   <main>
     <div id="menu"></div>
+    <p id="khong-tim-thay" class="khong-tim-thay" style="display:none;">
+      Không tìm thấy món nào phù hợp.
+    </p>
 
     <!-- Thông tin liên hệ -->
     <section class="thong-tin" id="thong-tin">

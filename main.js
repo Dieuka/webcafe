@@ -80,6 +80,9 @@ document.addEventListener('DOMContentLoaded', function () {
       card.querySelector('.mon-ten').textContent = m.ten;
       card.querySelector('.mon-gia').textContent = m.gia;
 
+      // Lưu tên đã bỏ dấu để tìm kiếm (gõ "tra" cũng ra "trà")
+      card.setAttribute('data-timkiem', boDau(m.ten));
+
       grid.appendChild(card);
     });
 
@@ -100,29 +103,91 @@ document.addEventListener('DOMContentLoaded', function () {
     btnBanDo.style.display = 'none';
   }
 
+  // ---- Ô TÌM MÓN ----
+  var searchInput = document.getElementById('search-input');
+  var searchClear = document.getElementById('search-clear');
+  var khongTimThay = document.getElementById('khong-tim-thay');
+
+  searchInput.addEventListener('input', locMon);
+  searchClear.addEventListener('click', function () {
+    searchInput.value = '';
+    locMon();
+    searchInput.focus();
+  });
+
+  function locMon() {
+    var tuKhoa = boDau(searchInput.value.trim());
+    searchClear.style.display = tuKhoa ? 'block' : 'none';
+
+    if (!tuKhoa) {
+      // Ô tìm trống: quay lại chế độ lọc theo danh mục bình thường
+      document.querySelectorAll('.mon-card').forEach(function (c) {
+        c.style.display = '';
+      });
+      var nutActive = document.querySelector('.filter-btn.active');
+      var target = nutActive ? nutActive.getAttribute('data-target') : 'tat-ca';
+      apDungLocNhom(target);
+      khongTimThay.style.display = 'none';
+      return;
+    }
+
+    // Đang tìm: hiện mọi nhóm, chỉ ẩn/hiện từng món theo từ khóa
+    var coKetQua = false;
+    document.querySelectorAll('.nhom').forEach(function (nhom) {
+      var soHien = 0;
+      nhom.querySelectorAll('.mon-card').forEach(function (card) {
+        var khop = card.getAttribute('data-timkiem').indexOf(tuKhoa) !== -1;
+        card.style.display = khop ? '' : 'none';
+        if (khop) soHien++;
+      });
+      nhom.style.display = soHien > 0 ? '' : 'none';
+      if (soHien > 0) coKetQua = true;
+    });
+    khongTimThay.style.display = coKetQua ? 'none' : 'block';
+  }
+
+  // Bỏ dấu tiếng Việt + chuyển thường (để tìm không dấu)
+  function boDau(str) {
+    return str
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .replace(/đ/g, 'd');
+  }
+
+  // Áp dụng lọc theo nhóm (dùng chung cho nút danh mục và khi xóa ô tìm)
+  function apDungLocNhom(target) {
+    document.querySelectorAll('.nhom').forEach(function (n) {
+      n.style.display = (target === 'tat-ca' || n.id === target) ? '' : 'none';
+    });
+  }
+
   // ---- HÀM TẠO NÚT LỌC ----
   function taoNutLoc(nhan, target, active) {
     var btn = document.createElement('button');
     btn.className = 'filter-btn' + (active ? ' active' : '');
     btn.textContent = nhan;
+    btn.setAttribute('data-target', target);
     btn.addEventListener('click', function () {
+      // Bấm danh mục thì xóa ô tìm để tránh xung đột
+      searchInput.value = '';
+      searchClear.style.display = 'none';
+      khongTimThay.style.display = 'none';
+
       // Đổi nút đang chọn
       document.querySelectorAll('.filter-btn').forEach(function (b) {
         b.classList.remove('active');
       });
       btn.classList.add('active');
 
+      // Hiện lại mọi món (ô tìm có thể đã ẩn bớt trước đó)
+      document.querySelectorAll('.mon-card').forEach(function (c) {
+        c.style.display = '';
+      });
+
+      apDungLocNhom(target);
       if (target === 'tat-ca') {
-        // Hiện tất cả nhóm
-        document.querySelectorAll('.nhom').forEach(function (n) {
-          n.style.display = '';
-        });
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        // Chỉ hiện nhóm được chọn
-        document.querySelectorAll('.nhom').forEach(function (n) {
-          n.style.display = (n.id === target) ? '' : 'none';
-        });
       }
     });
     return btn;
